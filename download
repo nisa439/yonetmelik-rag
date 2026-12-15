@@ -1,0 +1,6 @@
+__pycache__/
+.ipynb_checkpoints/
+*.npy
+models/
+pdfs/
+nli_tr/

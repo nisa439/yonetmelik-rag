@@ -1,0 +1,16 @@
+# Deneyler Google Colab'da (Python 3.13, T4 GPU) çalıştırıldı; sürümler sabitlenmedi.
+sentence-transformers
+transformers
+accelerate
+bitsandbytes
+datasets
+huggingface_hub
+torch
+rank_bm25
+faiss-cpu
+pymupdf
+numpy
+pandas
+scipy
+matplotlib
+gradio

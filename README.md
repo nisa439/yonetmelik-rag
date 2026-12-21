@@ -48,11 +48,31 @@ STSb-TR Spearman: MiniLM 0.784 → ince ayar sonrası 0.806 (3 tohum, std ≈ 0.
 
 İnce ayar cümle benzerliğini iyileştirdi ancak yönetmelik getirmesinde anlamlı bir kazanç göstermedi. Test kümesi küçüktür (37 soru), küçük farklar gürültü sınırındadır.
 
+## Son sistem ve yanıt değerlendirmesi
+
+Son sistem: bge-m3 (kural tabanlı lisans/lisansüstü yönlendirme) → ilk 20 aday → `BAAI/bge-reranker-v2-m3` ile yeniden sıralama → ilk 5 madde → Qwen2.5-14B-Instruct (4-bit), prompt v1.
+
+| Küme | Yazar puanı | "Bulunamadı" (cevaplanabilir) | Doğru ret (cevapsız) |
+|---|---|---|---|
+| Eski test (37 + 5 soru) | 0,77 | 3/37 | 4/5 |
+| Yeni soru seti (25 + 3 soru, sistem dondurulduktan sonra) | 0,94 | 0/25 | 3/3 |
+| Birleşik (62 + 8 soru) | 0,84 | 3/62 | 7/8 |
+
+Puanlar tek puanlayıcıyla (1 / 0,5 / 0) verilmiştir; iki küme farklı zorluktadır (yeni sorular yönetmelik diline daha yakındır), bu yüzden 0,94 ile 0,77 birbirinin yerine konmamalıdır.
+
+## Dosyalar
+
+- `notebooks/01`–`03`: veri hazırlama, ince ayar ve ilk RAG deneyleri; `04_demo_gradio.ipynb`: son sistemle Gradio demosu (GPU gerekir).
+- `notebooks/05`–`06`: prompt, yönlendirme/reranker ve 14B denemeleri; `07_yeni_degerlendirme.ipynb`: yeni 28 soruda dondurulmuş sistemin değerlendirmesi.
+- `data/`: parçalar (`chunks.jsonl`), ilk soru seti (`soru_cevap.csv`, `soru_cevap_dogrulanmis.csv`), yeni soru seti (`yeni_sorular.csv`).
+- `results/`: getirme ve üretim çıktıları (`uretim_final_7b.csv`, `uretim_final_14b.csv`, `yeni_uretim_14b.csv`, `getirme_iyilestirme.csv`, `puanlama_degerlendirme.csv`).
+- Notebook'lar Colab'da Google Drive'daki `nlp_proje` klasörünü kullanır; ince ayarlı model ağırlıkları ve işlenmiş veri için rapordaki bağlantıya bakın.
+
 ## Veri kaynakları ve lisanslar
 
 - NLI-TR (SNLI-TR): <https://huggingface.co/datasets/boun-tabi/nli_tr> — lisans koşulları veri kartında belirtilmiştir.
 - STSb-TR: <https://huggingface.co/datasets/figenfikri/stsb_tr> — CC BY-SA 4.0.
-- Modeller: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, `BAAI/bge-m3`, `Qwen/Qwen2.5-7B-Instruct`.
+- Modeller: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, `BAAI/bge-m3`, `Qwen/Qwen2.5-7B-Instruct`, `Qwen/Qwen2.5-14B-Instruct`, `BAAI/bge-reranker-v2-m3`.
 - `data/soru_cevap.csv`: taslaklar LLM yardımıyla üretildi, madde numaraları ve kanıt ifadeleri otomatik kontrol edildi, ikinci bir LLM ile karşılaştırıldı ve bir kısmı yazar tarafından elle doğrulandı.
 
 ## Sınırlılıklar

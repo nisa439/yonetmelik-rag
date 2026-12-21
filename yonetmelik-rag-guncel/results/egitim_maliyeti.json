@@ -1,0 +1,1 @@
+[{"seed": 42, "sure_sn": 302, "gpu": "Tesla T4", "n_triplet": 100000}, {"seed": 43, "sure_sn": 293, "gpu": "Tesla T4", "n_triplet": 100000}, {"seed": 44, "sure_sn": 308, "gpu": "Tesla T4", "n_triplet": 100000}]
